@@ -1,0 +1,38 @@
+<div class="container">
+
+  <h1>Library Management System</h1>
+  <p>Select a user to continue</p>
+
+  <div class="user-list">
+
+    <div class="user-card" *ngFor="let user of users">
+
+      <h2>{{ user.name }}</h2>
+
+      <p>{{ user.email }}</p>
+
+      <span [class.librarian]="user.role === 'LIBRARIAN'">
+        {{ user.role }}
+      </span>
+
+      <br><br>
+
+      <button (click)="selectUser(user)">
+        Continue as {{ user.role }}
+      </button>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="selectedUser" class="selected-user">
+
+    <h2>Welcome, {{ selectedUser.name }}!</h2>
+
+    <p>Selected Role: {{ selectedUser.role }}</p>
+
+    <button (click)="logout()">Change User</button>
+
+  </div>
+
+</div>
